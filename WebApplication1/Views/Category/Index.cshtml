@@ -1,0 +1,113 @@
+@using WebApplication1.Models
+@{
+    ViewData["Title"] = "Categories";
+    var income = (IEnumerable<Category>)ViewBag.Income;
+    var expense = (IEnumerable<Category>)ViewBag.Expense;
+}
+
+<div class="space-y-6">
+
+    <div class="flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">Categories</h1>
+            <p class="text-sm text-gray-500 mt-0.5">Manage income and expense categories</p>
+        </div>
+        <a asp-action="Create" class="btn-primary flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            New Category
+        </a>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div x-data="{ show: true }" x-show="show" x-transition
+             class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 flex items-center justify-between">
+            <span class="text-sm">@TempData["Error"]</span>
+            <button @@click="show = false" class="text-red-400 hover:text-red-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    }
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        @* Income Categories *@
+        <div class="card p-0 overflow-hidden">
+            <div class="flex items-center gap-2 px-6 py-4 border-b border-gray-100 bg-green-50">
+                <div class="bg-green-100 rounded-lg p-1.5">
+                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12"/>
+                    </svg>
+                </div>
+                <h2 class="font-semibold text-green-800">Income</h2>
+                <span class="ml-auto text-xs font-medium text-green-600 bg-green-100 px-2 py-0.5 rounded-full">@income.Count()</span>
+            </div>
+            @if (!income.Any())
+            {
+                <p class="px-6 py-8 text-center text-sm text-gray-400">No income categories yet.</p>
+            }
+            else
+            {
+                <ul class="divide-y divide-gray-50">
+                    @foreach (var c in income)
+                    {
+                        <li class="flex items-center justify-between px-6 py-3 hover:bg-gray-50 transition-colors">
+                            <span class="text-sm text-gray-700 font-medium">@c.Name</span>
+                            <div class="flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@c.Id" class="btn-edit">Edit</a>
+                                <form method="post" asp-action="Delete" asp-route-id="@c.Id"
+                                      x-data
+                                      @@submit.prevent="if(confirm('Delete this category?')) $el.submit()">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+        @* Expense Categories *@
+        <div class="card p-0 overflow-hidden">
+            <div class="flex items-center gap-2 px-6 py-4 border-b border-gray-100 bg-red-50">
+                <div class="bg-red-100 rounded-lg p-1.5">
+                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6"/>
+                    </svg>
+                </div>
+                <h2 class="font-semibold text-red-800">Expense</h2>
+                <span class="ml-auto text-xs font-medium text-red-600 bg-red-100 px-2 py-0.5 rounded-full">@expense.Count()</span>
+            </div>
+            @if (!expense.Any())
+            {
+                <p class="px-6 py-8 text-center text-sm text-gray-400">No expense categories yet.</p>
+            }
+            else
+            {
+                <ul class="divide-y divide-gray-50">
+                    @foreach (var c in expense)
+                    {
+                        <li class="flex items-center justify-between px-6 py-3 hover:bg-gray-50 transition-colors">
+                            <span class="text-sm text-gray-700 font-medium">@c.Name</span>
+                            <div class="flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@c.Id" class="btn-edit">Edit</a>
+                                <form method="post" asp-action="Delete" asp-route-id="@c.Id"
+                                      x-data
+                                      @@submit.prevent="if(confirm('Delete this category?')) $el.submit()">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+
+    </div>
+</div>

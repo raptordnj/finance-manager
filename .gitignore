@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+.vs/
+.idea/
+
+# Runtime / secrets
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
+
+# Packages
+*.nupkg
+
+# OS
+.DS_Store
+Thumbs.db

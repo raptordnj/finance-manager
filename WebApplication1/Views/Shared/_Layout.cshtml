@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Finance Manager</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style type="text/tailwindcss">
+        @@layer base {
+            body { @@apply bg-gray-50 text-gray-800; }
+        }
+        @@layer components {
+            .btn-primary { @@apply bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors; }
+            .btn-secondary { @@apply bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors; }
+            .btn-danger { @@apply bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors; }
+            .btn-edit { @@apply bg-amber-400 hover:bg-amber-500 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition-colors; }
+            .card { @@apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6; }
+            .input { @@apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent; }
+            .label { @@apply block text-sm font-medium text-gray-700 mb-1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<nav class="bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <a asp-controller="Transaction" asp-action="Index" class="flex items-center gap-2 font-bold text-xl text-indigo-600">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Finance Manager
+            </a>
+            <div class="flex items-center gap-3">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Transaction" asp-action="Index" class="text-sm text-gray-600 hover:text-indigo-600 font-medium transition-colors">Dashboard</a>
+                    <a asp-controller="Category" asp-action="Index" class="text-sm text-gray-600 hover:text-indigo-600 font-medium transition-colors">Categories</a>
+                    <a asp-controller="Transaction" asp-action="Create" class="btn-primary flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Add Transaction
+                    </a>
+                    <div class="flex items-center gap-2 pl-2 border-l border-gray-200">
+                        <span class="text-sm text-gray-500 hidden sm:block">@User.Identity.Name</span>
+                        <form method="post" asp-controller="Account" asp-action="Logout">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="text-sm text-gray-500 hover:text-red-500 font-medium transition-colors flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                </svg>
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="text-sm text-gray-600 hover:text-indigo-600 font-medium transition-colors">Sign In</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn-primary">Register</a>
+                }
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    @if (TempData["Success"] != null)
+    {
+        <div x-data="{ show: true }" x-show="show" x-transition
+             class="mb-6 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 flex items-center justify-between">
+            <span class="text-sm">@TempData["Success"]</span>
+            <button @@click="show = false" class="text-green-500 hover:text-green-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    }
+
+    @RenderBody()
+</main>
+
+<footer class="border-t border-gray-100 mt-12 py-6 text-center text-xs text-gray-400">
+    &copy; @DateTime.Now.Year Finance Manager
+</footer>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
